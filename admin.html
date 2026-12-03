@@ -1,37 +1,763 @@
 
-insert into storage.buckets (id, name, public)
-values ('product-images', 'product-images', true)
-on conflict (id) do update set public = true;
 
-create policy "Public can view product images"
-on storage.objects for select
-to public
-using (bucket_id = 'product-images');
+<!DOCTYPE html>
 
-create policy "Admins can upload product images"
-on storage.objects for insert
-to authenticated
-with check (
-  bucket_id = 'product-images'
-  and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
-);
+<html lang="en">
 
-create policy "Admins can update product images"
-on storage.objects for update
-to authenticated
-using (
-  bucket_id = 'product-images'
-  and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
-)
-with check (
-  bucket_id = 'product-images'
-  and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
-);
+<head>
 
-create policy "Admins can delete product images"
-on storage.objects for delete
-to authenticated
-using (
-  bucket_id = 'product-images'
-  and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
-);
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#f7dce4">
+
+<title>ABBIES COLLECTION | Admin Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+.admin-wrap{max-width:900px;margin:40px auto;padding:0 18px}
+
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+.admin-card{background:#fff;padding:24px;margin:22px 0;border:1px solid #f0dfe5;box-shadow:0 10px 35px #5c303f0a}
+
+.admin-card h1,.admin-card h2{font-family:'Playfair Display',serif;color:#5c303f}
+
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+.admin-form label{font-size:12px;color:#5c303f;font-weight:700;display:grid;gap:7px}
+
+.admin-form input,.admin-form textarea,.admin-form select{padding:12px;border:1px solid #e6d4db;background:#fffaf7;font:inherit;min-width:0}
+
+.admin-form .wide{grid-column:1/-1}
+
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+.admin-list{display:grid;gap:10px}
+
+.admin-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #f0dfe5;background:#fffaf7}
+
+.admin-item img,.admin-placeholder{width:58px;height:58px;object-fit:cover;background:#f4d5df;display:grid;place-items:center;color:#8b596a;font-size:9px;flex-shrink:0}
+
+.admin-item .meta{flex:1;min-width:0}
+
+.admin-item strong{display:block;color:#5c303f}
+
+.admin-item small{color:#786c72}
+
+.secondary{border:1px solid #5c303f;background:white;color:#5c303f;padding:10px 14px;cursor:pointer;font-weight:700}
+
+.danger{border-color:#b54d66;color:#b54d66}
+
+.notice{background:#fff1f4;border-left:3px solid #c96f8c;padding:12px;font-size:12px;line-height:1.6;color:#5c303f}
+
+.hidden{display:none!important}
+
+.status{margin:12px 0;padding:12px;background:#fff1f4;color:#5c303f;font-size:13px;line-height:1.5}
+
+.status.error{background:#fff0f0;color:#a32c43}
+
+.status.success{background:#edf9ef;color:#246b35}
+
+.login-form{display:grid;gap:14px;max-width:450px}
+
+.login-form label{display:grid;gap:7px;font-size:13px;font-weight:700;color:#5c303f}
+
+.login-form input{padding:13px;border:1px solid #e6d4db;background:#fffaf7;font:inherit}
+
+.admin-item button{flex-shrink:0}
+
+@media(max-width:600px){
+
+.admin-form{grid-template-columns:1fr}
+
+.admin-form .wide{grid-column:auto}
+
+.admin-card{padding:17px}
+
+.admin-item{align-items:flex-start;flex-wrap:wrap}
+
+.admin-item .meta{min-width:calc(100% - 85px)}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="announcement">ABBIES COLLECTION · STORE MANAGEMENT</div>
+
+<main class="admin-wrap">
+
+  <div class="admin-top">
+
+    <div>
+
+      <p class="eyebrow">YOUR STORE</p>
+
+      <h1 style="font-family:'Playfair Display';color:#5c303f">Product dashboard</h1>
+
+    </div>
+
+    <a class="primary" href="index.html">VIEW SHOP ↗</a>
+
+  </div>
+
+  <div id="loginCard" class="admin-card">
+
+    <h2>Admin access</h2>
+
+    <p>Sign in with your store administrator email and password.</p>
+
+    <form id="loginForm" class="login-form">
+
+      <label>Email address
+
+        <input id="email" type="email" value="Petfa31@gmail.com" required autocomplete="username">
+
+      </label>
+
+      <label>Password
+
+        <input id="password" type="password" required autocomplete="current-password" placeholder="Enter your password">
+
+      </label>
+
+      <button class="primary" id="loginButton" type="submit">SIGN IN</button>
+
+    </form>
+
+    <div id="loginMessage" class="status hidden"></div>
+
+  </div>
+
+  <section id="dashboard" class="hidden">
+
+    <div class="admin-top">
+
+      <p id="welcomeText">You are signed in.</p>
+
+      <button class="secondary" id="logoutButton" type="button">SIGN OUT</button>
+
+    </div>
+
+    <div class="notice">
+
+      Products saved here are stored in your online Supabase database. Active products can appear on your public shop.
+
+    </div>
+
+    <div class="admin-card">
+
+      <h2 id="formTitle">Add a product</h2>
+
+      <form id="productForm" class="admin-form">
+
+        <input type="hidden" id="productId">
+
+        <label>Product name
+
+          <input id="name" required maxlength="80" placeholder="e.g. Lip Gloss">
+
+        </label>
+
+        <label>Price (₦)
+
+          <input id="price" type="number" min="0" step="1" required placeholder="1000">
+
+        </label>
+
+        <label>Category
+
+          <select id="category">
+
+            <option>Skincare</option>
+
+            <option>Beauty</option>
+
+            <option>Accessories</option>
+
+            <option>Lifestyle</option>
+
+          </select>
+
+        </label>
+
+        <label>Product photo
+
+          <input id="image" type="file" accept="image/*">
+
+        </label>
+
+        <label class="wide">Description
+
+          <textarea id="description" rows="3" placeholder="Short product description"></textarea>
+
+        </label>
+
+        <label class="wide">
+
+          <input id="active" type="checkbox" checked style="width:auto">
+
+          Show this product in the shop
+
+        </label>
+
+        <div class="admin-actions wide">
+
+          <button class="primary" id="saveButton" type="submit">SAVE PRODUCT</button>
+
+          <button class="secondary" type="button" id="cancelEdit">CLEAR</button>
+
+        </div>
+
+      </form>
+
+      <div id="formMessage" class="status hidden"></div>
+
+    </div>
+
+    <div class="admin-card">
+
+      <h2>Your products <span id="productCount"></span></h2>
+
+      <div id="productList" class="admin-list">Loading products...</div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+
+const SUPABASE_URL = "https://ctymzgbaczetiuuknlqf.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_4TEKanL9oq6vnm_b5rwCjw_3apgCaFB";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+
+const money = n => "₦" + Number(n).toLocaleString("en-NG");
+
+let items = [];
+
+let pendingImage = null;
+
+let currentImageUrl = "";
+
+function showMessage(id, message, type = "") {
+
+  const box = $(id);
+
+  box.textContent = message;
+
+  box.className = "status" + (type ? " " + type : "");
+
+  box.classList.remove("hidden");
+
+}
+
+function hideMessage(id) {
+
+  $(id).classList.add("hidden");
+
+}
+
+function escapeHtml(value) {
+
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+
+    "&": "&amp;",
+
+    "<": "&lt;",
+
+    ">": "&gt;",
+
+    '"': "&quot;",
+
+    "'": "&#39;"
+
+  })[char]);
+
+}
+
+function safeImageUrl(url) {
+
+  if (!url) return "";
+
+  try {
+
+    const parsed = new URL(url);
+
+    return parsed.protocol === "https:" ? url : "";
+
+  } catch {
+
+    return "";
+
+  }
+
+}
+
+async function checkAdmin(session) {
+
+  if (!session || !session.user) {
+
+    showLogin();
+
+    return;
+
+  }
+
+  const role = session.user.app_metadata?.role;
+
+  if (role !== "admin") {
+
+    await db.auth.signOut();
+
+    showLogin();
+
+    showMessage(
+
+      "loginMessage",
+
+      "This account does not have administrator access. Sign out and sign in again if your admin role was just added.",
+
+      "error"
+
+    );
+
+    return;
+
+  }
+
+  $("loginCard").classList.add("hidden");
+
+  $("dashboard").classList.remove("hidden");
+
+  $("welcomeText").textContent = "Signed in as " + session.user.email;
+
+  await loadProducts();
+
+}
+
+function showLogin() {
+
+  $("dashboard").classList.add("hidden");
+
+  $("loginCard").classList.remove("hidden");
+
+}
+
+$("loginForm").addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  hideMessage("loginMessage");
+
+  const button = $("loginButton");
+
+  button.disabled = true;
+
+  button.textContent = "SIGNING IN...";
+
+  try {
+
+    const { data, error } = await db.auth.signInWithPassword({
+
+      email: $("email").value.trim(),
+
+      password: $("password").value
+
+    });
+
+    if (error) throw error;
+
+    await checkAdmin(data.session);
+
+  } catch (error) {
+
+    showMessage("loginMessage", error.message || "Login failed.", "error");
+
+  } finally {
+
+    button.disabled = false;
+
+    button.textContent = "SIGN IN";
+
+  }
+
+});
+
+$("logoutButton").addEventListener("click", async () => {
+
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+
+    alert(error.message);
+
+    return;
+
+  }
+
+  showLogin();
+
+});
+
+db.auth.onAuthStateChange((event, session) => {
+
+  if (event === "SIGNED_OUT") {
+
+    showLogin();
+
+  }
+
+});
+
+async function loadProducts() {
+
+  $("productList").textContent = "Loading products...";
+
+  const { data, error } = await db
+
+    .from("products")
+
+    .select("*")
+
+    .order("created_at", { ascending: false });
+
+  if (error) {
+
+    $("productList").textContent = "Could not load products: " + error.message;
+
+    return;
+
+  }
+
+  items = data || [];
+
+  renderProducts();
+
+}
+
+function renderProducts() {
+
+  $("productCount").textContent = "(" + items.length + ")";
+
+  $("productList").innerHTML = items.map(product => {
+
+    const photo = safeImageUrl(product.image_url);
+
+    return `
+
+      <div class="admin-item">
+
+        ${photo
+
+          ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(product.name)}">`
+
+          : `<div class="admin-placeholder">PHOTO</div>`
+
+        }
+
+        <div class="meta">
+
+          <strong>${escapeHtml(product.name)}</strong>
+
+          <small>${escapeHtml(product.category)} · ${money(product.price)}</small>
+
+          <small>${product.is_active ? "Active in shop" : "Hidden from shop"}</small>
+
+        </div>
+
+        <button class="secondary" type="button" onclick="editProduct(${Number(product.id)})">Edit</button>
+
+        <button class="secondary danger" type="button" onclick="deleteProduct(${Number(product.id)})">Delete</button>
+
+      </div>
+
+    `;
+
+  }).join("") || "<p>No products yet. Add your first product above.</p>";
+
+}
+
+$("image").addEventListener("change", () => {
+
+  const file = $("image").files[0];
+
+  pendingImage = null;
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+
+    alert("Please select an image file.");
+
+    $("image").value = "";
+
+    return;
+
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+
+    alert("Please choose an image smaller than 5 MB.");
+
+    $("image").value = "";
+
+    return;
+
+  }
+
+  pendingImage = file;
+
+});
+
+async function uploadImage(file) {
+
+  const extension = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+
+  const path = Date.now() + "-" + Math.random().toString(36).slice(2) + "." + extension;
+
+  const { error } = await db.storage
+
+    .from("product-images")
+
+    .upload(path, file, {
+
+      upsert: false,
+
+      contentType: file.type
+
+    });
+
+  if (error) throw error;
+
+  const { data } = db.storage
+
+    .from("product-images")
+
+    .getPublicUrl(path);
+
+  return data.publicUrl;
+
+}
+
+$("productForm").addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  hideMessage("formMessage");
+
+  const button = $("saveButton");
+
+  button.disabled = true;
+
+  button.textContent = "SAVING...";
+
+  try {
+
+    const id = $("productId").value;
+
+    let imageUrl = currentImageUrl;
+
+    if (pendingImage) {
+
+      imageUrl = await uploadImage(pendingImage);
+
+    }
+
+    const product = {
+
+      name: $("name").value.trim(),
+
+      price: Number($("price").value),
+
+      category: $("category").value,
+
+      description: $("description").value.trim(),
+
+      image_url: imageUrl || null,
+
+      is_active: $("active").checked
+
+    };
+
+    if (!product.name || !Number.isFinite(product.price) || product.price < 0) {
+
+      throw new Error("Enter a valid product name and price.");
+
+    }
+
+    let result;
+
+    if (id) {
+
+      result = await db
+
+        .from("products")
+
+        .update(product)
+
+        .eq("id", id);
+
+    } else {
+
+      result = await db
+
+        .from("products")
+
+        .insert(product);
+
+    }
+
+    if (result.error) throw result.error;
+
+    showMessage("formMessage", "Product saved successfully!", "success");
+
+    resetForm();
+
+    await loadProducts();
+
+  } catch (error) {
+
+    showMessage("formMessage", error.message || "Could not save product.", "error");
+
+  } finally {
+
+    button.disabled = false;
+
+    button.textContent = "SAVE PRODUCT";
+
+  }
+
+});
+
+window.editProduct = id => {
+
+  const product = items.find(item => Number(item.id) === Number(id));
+
+  if (!product) return;
+
+  $("productId").value = product.id;
+
+  $("name").value = product.name || "";
+
+  $("price").value = product.price;
+
+  $("category").value = product.category || "Skincare";
+
+  $("description").value = product.description || "";
+
+  $("active").checked = product.is_active !== false;
+
+  currentImageUrl = product.image_url || "";
+
+  pendingImage = null;
+
+  $("image").value = "";
+
+  $("formTitle").textContent = "Edit product";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+};
+
+window.deleteProduct = async id => {
+
+  const product = items.find(item => Number(item.id) === Number(id));
+
+  if (!product) return;
+
+  if (!confirm("Delete " + product.name + "? This cannot be undone.")) return;
+
+  const { error } = await db
+
+    .from("products")
+
+    .delete()
+
+    .eq("id", id);
+
+  if (error) {
+
+    alert("Could not delete product: " + error.message);
+
+    return;
+
+  }
+
+  await loadProducts();
+
+  showMessage("formMessage", "Product deleted successfully.", "success");
+
+};
+
+function resetForm() {
+
+  $("productForm").reset();
+
+  $("productId").value = "";
+
+  $("active").checked = true;
+
+  $("image").value = "";
+
+  pendingImage = null;
+
+  currentImageUrl = "";
+
+  $("formTitle").textContent = "Add a product";
+
+}
+
+$("cancelEdit").addEventListener("click", () => {
+
+  resetForm();
+
+  hideMessage("formMessage");
+
+});
+
+async function startDashboard() {
+
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+
+    showMessage("loginMessage", error.message, "error");
+
+    return;
+
+  }
+
+  if (data.session) {
+
+    await checkAdmin(data.session);
+
+  }
+
+}
+
+startDashboard();
+
+</script>
+
+</body>
+
+</html>
