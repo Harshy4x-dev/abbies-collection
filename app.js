@@ -1,21 +1,191 @@
-const products=[
-{id:1,name:"Lip Mask",category:"Skincare",price:1000,description:"A simple beauty-care essential."},
-{id:2,name:"Facial Mask",category:"Skincare",price:1000,description:"A feel-good addition to your skincare routine."},
-{id:3,name:"Semi Permanent Tattoo Stickers",category:"Accessories",price:3000,description:"Temporary style with a little extra personality."},
-{id:4,name:"Pimple Patch",category:"Skincare",price:1000,description:"A handy skincare essential."}
+
+const SUPABASE_URL = "https://ctymzgbaczetiuuknlqf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4TEKanL9oq6vnm_b5rwCjw_3apgCaFB";
+
+const fallbackProducts = [
+  {id:1,name:"Lip Mask",category:"Skincare",price:1000,description:"A simple beauty-care essential."},
+  {id:2,name:"Facial Mask",category:"Skincare",price:1000,description:"A feel-good addition to your skincare routine."},
+  {id:3,name:"Semi Permanent Tattoo Stickers",category:"Accessories",price:3000,description:"Temporary style with a little extra personality."},
+  {id:4,name:"Pimple Patch",category:"Skincare",price:1000,description:"A handy skincare essential."}
 ];
-const cart={};let filter="All";
-const money=n=>"₦"+Number(n).toLocaleString("en-NG");
-const grid=document.getElementById("productGrid");
-function renderProducts(){const q=document.getElementById("search").value.toLowerCase();const list=products.filter(p=>(filter==="All"||p.category===filter)&&(p.name+" "+p.description).toLowerCase().includes(q));grid.innerHTML=list.map(p=>`<article class="product-card"><div class="product-image" role="img" aria-label="${p.name} product photo placeholder"><span class="placeholder">PRODUCT PHOTO</span></div><div class="product-info"><small>${p.category}</small><h3>${p.name}</h3><p>${money(p.price)}</p><button class="add" onclick="addToCart(${p.id})">ADD TO CART +</button></div></article>`).join("")||"<p>No products match your search.</p>";}
-function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();document.getElementById("cartDrawer").classList.add("open");document.getElementById("overlay").classList.add("show")}
-function updateQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];renderCart()}
-function renderCart(){const entries=products.filter(p=>cart[p.id]);const count=entries.reduce((s,p)=>s+cart[p.id],0);const total=entries.reduce((s,p)=>s+p.price*cart[p.id],0);document.getElementById("cartCount").textContent=count;document.getElementById("drawerCount").textContent=`(${count})`;document.getElementById("subtotal").textContent=money(total);document.getElementById("cartItems").innerHTML=entries.length?entries.map(p=>`<div class="cart-line"><div><strong>${p.name}</strong><small>${money(p.price)} each</small></div><div class="qty"><button onclick="updateQty(${p.id},-1)">−</button><span>${cart[p.id]}</span><button onclick="updateQty(${p.id},1)">+</button></div></div>`).join(""):"<p class='tiny'>Your cart is empty. Add something lovely.</p>";document.getElementById("checkoutBtn").disabled=!count;document.getElementById("checkoutBtn").style.opacity=count?1:.5;}
-function closeCart(){document.getElementById("cartDrawer").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
-document.getElementById("openCart").onclick=()=>{document.getElementById("cartDrawer").classList.add("open");document.getElementById("overlay").classList.add("show")};document.getElementById("closeCart").onclick=closeCart;document.getElementById("overlay").onclick=closeCart;
-document.getElementById("search").addEventListener("input",renderProducts);
-document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;renderProducts()});
-document.getElementById("checkoutBtn").onclick=()=>{const lines=products.filter(p=>cart[p.id]);document.getElementById("checkoutSummary").textContent=lines.map(p=>`${p.name} × ${cart[p.id]} — ${money(p.price*cart[p.id])}`).join(" · ")+` | Total: ${money(lines.reduce((s,p)=>s+p.price*cart[p.id],0))}`;document.getElementById("checkoutModal").classList.add("show");closeCart()};
-document.getElementById("closeCheckout").onclick=()=>document.getElementById("checkoutModal").classList.remove("show");
-document.getElementById("checkoutForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const lines=products.filter(p=>cart[p.id]);const total=lines.reduce((s,p)=>s+p.price*cart[p.id],0);const orderId="ABB"+Date.now().toString().slice(-7);const msg=[`NEW ABBIES COLLECTION ORDER`,`Order: ${orderId}`,...lines.map(p=>`${p.name} x ${cart[p.id]} = ${money(p.price*cart[p.id])}`),`TOTAL: ${money(total)}`,`Customer: ${f.get("name")}`,`Phone: ${f.get("phone")}`,`Delivery address: ${f.get("address")}`,`Payment: ${f.get("payment")}`,`Note: ${f.get("note")||"None"}`].join("\\n");window.open("https://wa.me/2349028492810?text="+encodeURIComponent(msg),"_blank");document.getElementById("checkoutModal").classList.remove("show");alert("Your order details are ready in WhatsApp. Tap Send there to submit your order.");Object.keys(cart).forEach(k=>delete cart[k]);renderCart();e.target.reset()};
-document.getElementById("year").textContent=new Date().getFullYear();renderProducts();renderCart();
+
+let products = fallbackProducts;
+const cart = {};
+let filter = "All";
+
+const money = n => "₦" + Number(n).toLocaleString("en-NG");
+const grid = document.getElementById("productGrid");
+
+async function loadProducts() {
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/products?select=id,name,category,price,description,image_url&is_active=eq.true&order=created_at.desc`,
+      {
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not load products from Supabase");
+    }
+
+    const data = await response.json();
+
+    if (Array.isArray(data)) {
+      products = data;
+    }
+
+    renderProducts();
+    renderCart();
+  } catch (error) {
+    console.error(error);
+    renderProducts();
+    renderCart();
+  }
+}
+
+function renderProducts() {
+  const q = document.getElementById("search").value.toLowerCase();
+
+  const list = products.filter(p =>
+    (filter === "All" || p.category === filter) &&
+    (p.name + " " + (p.description || "")).toLowerCase().includes(q)
+  );
+
+  grid.innerHTML = list.map(p => `
+    <article class="product-card">
+      <div class="product-image" role="img" aria-label="${p.name}">
+        ${p.image_url
+          ? `<img src="${p.image_url}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">`
+          : `<span class="placeholder">PRODUCT PHOTO</span>`
+        }
+      </div>
+      <div class="product-info">
+        <small>${p.category || ""}</small>
+        <h3>${p.name}</h3>
+        <p>${money(p.price)}</p>
+        <button class="add" onclick="addToCart(${p.id})">ADD TO CART +</button>
+      </div>
+    </article>
+  `).join("") || "<p>No products match your search.</p>";
+}
+
+function addToCart(id) {
+  cart[id] = (cart[id] || 0) + 1;
+  renderCart();
+  document.getElementById("cartDrawer").classList.add("open");
+  document.getElementById("overlay").classList.add("show");
+}
+
+function updateQty(id, n) {
+  cart[id] = (cart[id] || 0) + n;
+  if (cart[id] <= 0) delete cart[id];
+  renderCart();
+}
+
+function renderCart() {
+  const entries = products.filter(p => cart[p.id]);
+  const count = entries.reduce((s, p) => s + cart[p.id], 0);
+  const total = entries.reduce((s, p) => s + p.price * cart[p.id], 0);
+
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("drawerCount").textContent = `(${count})`;
+  document.getElementById("subtotal").textContent = money(total);
+
+  document.getElementById("cartItems").innerHTML = entries.length
+    ? entries.map(p => `
+      <div class="cart-line">
+        <div>
+          <strong>${p.name}</strong>
+          <small>${money(p.price)} each</small>
+        </div>
+        <div class="qty">
+          <button onclick="updateQty(${p.id},-1)">−</button>
+          <span>${cart[p.id]}</span>
+          <button onclick="updateQty(${p.id},1)">+</button>
+        </div>
+      </div>
+    `).join("")
+    : "<p class='tiny'>Your cart is empty. Add something lovely.</p>";
+
+  document.getElementById("checkoutBtn").disabled = !count;
+  document.getElementById("checkoutBtn").style.opacity = count ? 1 : .5;
+}
+
+function closeCart() {
+  document.getElementById("cartDrawer").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+}
+
+document.getElementById("openCart").onclick = () => {
+  document.getElementById("cartDrawer").classList.add("open");
+  document.getElementById("overlay").classList.add("show");
+};
+
+document.getElementById("closeCart").onclick = closeCart;
+document.getElementById("overlay").onclick = closeCart;
+
+document.getElementById("search").addEventListener("input", renderProducts);
+
+document.querySelectorAll("#filters button").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("#filters button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    filter = b.dataset.filter;
+    renderProducts();
+  };
+});
+
+document.getElementById("checkoutBtn").onclick = () => {
+  const lines = products.filter(p => cart[p.id]);
+
+  document.getElementById("checkoutSummary").textContent =
+    lines.map(p => `${p.name} × ${cart[p.id]} — ${money(p.price * cart[p.id])}`).join(" · ") +
+    ` | Total: ${money(lines.reduce((s, p) => s + p.price * cart[p.id], 0))}`;
+
+  document.getElementById("checkoutModal").classList.add("show");
+  closeCart();
+};
+
+document.getElementById("closeCheckout").onclick = () => {
+  document.getElementById("checkoutModal").classList.remove("show");
+};
+
+document.getElementById("checkoutForm").onsubmit = e => {
+  e.preventDefault();
+
+  const f = new FormData(e.target);
+  const lines = products.filter(p => cart[p.id]);
+  const total = lines.reduce((s, p) => s + p.price * cart[p.id], 0);
+  const orderId = "ABB" + Date.now().toString().slice(-7);
+
+  const msg = [
+    "NEW ABBIES COLLECTION ORDER",
+    `Order: ${orderId}`,
+    ...lines.map(p => `${p.name} x ${cart[p.id]} = ${money(p.price * cart[p.id])}`),
+    `TOTAL: ${money(total)}`,
+    `Customer: ${f.get("name")}`,
+    `Phone: ${f.get("phone")}`,
+    `Delivery address: ${f.get("address")}`,
+    `Payment: ${f.get("payment")}`,
+    `Note: ${f.get("note") || "None"}`
+  ].join("\n");
+
+  window.open("https://wa.me/2349028492810?text=" + encodeURIComponent(msg), "_blank");
+
+  document.getElementById("checkoutModal").classList.remove("show");
+  alert("Your order details are ready in WhatsApp. Tap Send there to submit your order.");
+
+  Object.keys(cart).forEach(k => delete cart[k]);
+  renderCart();
+  e.target.reset();
+};
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+renderProducts();
+renderCart();
+loadProducts();
