@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7dce4"><title>ABBIES COLLECTION | Beauty, Your Budget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announcement">LOOK GOOD. FEEL GOOD. SPEND LESS. <span>♡</span></div>
+<header class="header">
+  <a class="brand" href="#"><span class="brand-mark">A</span><span>ABBIES <small>COLLECTION</small></span></a>
+  <nav><a href="#products">Shop</a><a href="#about">Our Story</a><a href="#contact">Contact</a></nav>
+  <button class="cart-button" id="openCart" aria-label="Open shopping cart">Cart <span id="cartCount">0</span></button>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy"><p class="eyebrow">A LITTLE LOVE FOR YOURSELF</p><h1>Your beauty.<br><em>Your rules.</em></h1><p>Beauty and everyday essentials that make you feel good without stretching your budget.</p><a class="primary" href="#products">SHOP THE COLLECTION <span>↗</span></a></div>
+  <div class="hero-art"><div class="hero-circle"></div><div class="hero-note">YOUR BEAUTY<br>YOUR BUDGET<br>YOUR RULES!</div><div class="sparkle">✳</div></div>
+</section>
+<section class="intro" id="about"><p class="eyebrow">WELCOME TO ABBIES</p><h2>Little things. <em>Big confidence.</em></h2><p>Discover feel-good beauty finds, skincare favourites and lifestyle essentials at prices you'll love.</p></section>
+<section class="shop" id="products">
+ <div class="section-head"><div><p class="eyebrow">THE GOOD STUFF</p><h2>Shop our collection</h2></div><label class="search"><span>⌕</span><input id="search" placeholder="Search products..." aria-label="Search products"></label></div>
+ <div class="filters" id="filters"><button class="active" data-filter="All">All products</button><button data-filter="Skincare">Skincare</button><button data-filter="Beauty">Beauty</button><button data-filter="Accessories">Accessories</button></div>
+ <div class="product-grid" id="productGrid"></div>
+</section>
+<section class="promise"><div><span>♡</span><h3>Affordable finds</h3><p>Feel-good prices for everyday beauty.</p></div><div><span>✿</span><h3>Made for you</h3><p>Little essentials to brighten your routine.</p></div><div><span>✧</span><h3>Easy ordering</h3><p>Simple checkout with clear order details.</p></div></section>
+<section class="contact" id="contact"><p class="eyebrow">WE'RE HERE FOR YOU</p><h2>Need a little help?</h2><p>Questions about a product or your order? Get in touch with ABBIES COLLECTION.</p><a class="primary" href="https://wa.me/2349028492810" target="_blank" rel="noreferrer">CHAT WITH US ↗</a></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">A</span><span>ABBIES <small>COLLECTION</small></span></a><p>Look Good. Feel Good. Spend Less.</p><small>© <span id="year"></span> ABBIES COLLECTION. All rights reserved.</small></footer>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart"><div class="drawer-head"><h2>Your cart <span id="drawerCount">(0)</span></h2><button id="closeCart" class="close">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-bottom"><div class="total"><span>Subtotal</span><strong id="subtotal">₦0</strong></div><button class="primary full" id="checkoutBtn">CONTINUE TO CHECKOUT</button><p class="tiny">Delivery fees are confirmed after your address is provided.</p></div></aside>
+<div class="modal-wrap" id="checkoutModal"><div class="modal"><button class="close modal-close" id="closeCheckout">×</button><p class="eyebrow">ALMOST YOURS</p><h2>Checkout</h2><div id="checkoutSummary" class="summary"></div>
+<form id="checkoutForm">
+<label>Full name<input name="name" required placeholder="Your full name"></label>
+<label>Phone number<input name="phone" required type="tel" placeholder="e.g. 08012345678"></label>
+<label>Delivery address<textarea name="address" required rows="3" placeholder="House number, street, area, city"></textarea></label>
+<label>Payment method<select name="payment" required><option value="">Choose payment method</option><option>Bank transfer</option><option>Payment on delivery (confirm availability)</option></select></label>
+<div class="bank"><strong>Bank transfer details</strong><p>OPay · 9028492810</p><p>Account name: Abigail Adewunmi Mercy</p><small>Transfer only after confirming your order with the store.</small></div>
+<label>Order note (optional)<textarea name="note" rows="2" placeholder="Any extra delivery instructions?"></textarea></label>
+<button class="primary full" type="submit">PLACE ORDER</button>
+<p class="tiny">Your order details will be prepared for WhatsApp. You must tap Send in WhatsApp to submit the order.</p>
+</form></div></div>
+<script src="app.js"></script>
+</body></html>
