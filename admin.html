@@ -1,14 +1,37 @@
-<!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7dce4"><title>ABBIES COLLECTION | Store Admin</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><style>
-.admin-wrap{max-width:900px;margin:40px auto;padding:0 18px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.admin-card{background:#fff;padding:24px;margin:22px 0;border:1px solid #f0dfe5;box-shadow:0 10px 35px #5c303f0a}.admin-card h1,.admin-card h2{font-family:'Playfair Display',serif;color:#5c303f}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.admin-form label{font-size:12px;color:#5c303f;font-weight:700;display:grid;gap:7px}.admin-form input,.admin-form textarea,.admin-form select{padding:12px;border:1px solid #e6d4db;background:#fffaf7;font:inherit;min-width:0}.admin-form .wide{grid-column:1/-1}.admin-actions{display:flex;gap:10px;flex-wrap:wrap}.admin-list{display:grid;gap:10px}.admin-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #f0dfe5;background:#fffaf7}.admin-item img,.admin-placeholder{width:58px;height:58px;object-fit:cover;background:#f4d5df;display:grid;place-items:center;color:#8b596a;font-size:9px}.admin-item .meta{flex:1;min-width:0}.admin-item strong{display:block;color:#5c303f}.admin-item small{color:#786c72}.secondary{border:1px solid #5c303f;background:white;color:#5c303f;padding:10px 14px;cursor:pointer;font-weight:700}.danger{border-color:#b54d66;color:#b54d66}.notice{background:#fff1f4;border-left:3px solid #c96f8c;padding:12px;font-size:12px;line-height:1.6;color:#5c303f}.hidden{display:none!important}@media(max-width:600px){.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}.admin-card{padding:17px}.admin-item{align-items:flex-start}}
-</style></head><body><div class="announcement">ABBIES COLLECTION · STORE MANAGEMENT</div><main class="admin-wrap"><div class="admin-top"><div><p class="eyebrow">YOUR STORE</p><h1 style="font-family:'Playfair Display';color:#5c303f">Product dashboard</h1></div><a class="primary" href="index.html">VIEW SHOP ↗</a></div>
-<div id="loginCard" class="admin-card"><h2>Admin access</h2><p>Enter your store PIN to open product management.</p><form id="loginForm"><label>Admin PIN<input id="pin" type="password" inputmode="numeric" placeholder="Enter PIN" required></label><p class="tiny">Initial demo PIN: <strong>2468</strong>. Change this in admin.html before sharing the website.</p><button class="primary" type="submit">OPEN DASHBOARD</button></form></div>
-<section id="dashboard" class="hidden"><div class="notice"><strong>Important:</strong> This first version saves products in this browser only (local storage). It is suitable for testing the dashboard, but product changes will not automatically appear for other customers or devices. A shared online database and secure admin login are needed for live store-wide updates. Do not treat the demo PIN as secure.</div>
-<div class="admin-card"><h2 id="formTitle">Add a product</h2><form id="productForm" class="admin-form"><input type="hidden" id="productId"><label>Product name<input id="name" required maxlength="80" placeholder="e.g. Lip Gloss"></label><label>Price (₦)<input id="price" type="number" min="0" step="1" required placeholder="1000"></label><label>Category<select id="category"><option>Skincare</option><option>Beauty</option><option>Accessories</option><option>Lifestyle</option></select></label><label>Product photo<input id="image" type="file" accept="image/*"></label><label class="wide">Description<textarea id="description" rows="3" placeholder="Short product description"></textarea></label><div class="admin-actions wide"><button class="primary" type="submit">SAVE PRODUCT</button><button class="secondary" type="button" id="cancelEdit">CLEAR</button></div></form></div>
-<div class="admin-card"><h2>Your products <span id="productCount"></span></h2><div id="productList" class="admin-list"></div></div></section></main>
-<script>
-const KEY='abbies_collection_products_v1';const DEFAULT=[{id:1,name:'Lip Mask',category:'Skincare',price:1000,description:'A simple beauty-care essential.',image:''},{id:2,name:'Facial Mask',category:'Skincare',price:1000,description:'A feel-good addition to your skincare routine.',image:''},{id:3,name:'Semi Permanent Tattoo Stickers',category:'Accessories',price:3000,description:'Temporary style with a little extra personality.',image:''},{id:4,name:'Pimple Patch',category:'Skincare',price:1000,description:'A handy skincare essential.',image:''}];let items;try{items=JSON.parse(localStorage.getItem(KEY))||DEFAULT}catch{items=DEFAULT}let pendingImage='';const $=id=>document.getElementById(id);const money=n=>'₦'+Number(n).toLocaleString('en-NG');function save(){localStorage.setItem(KEY,JSON.stringify(items));render()}function render(){$('productCount').textContent=`(${items.length})`;$('productList').innerHTML=items.map(p=>`<div class="admin-item">${p.image?`<img src="${p.image}" alt="">`:'<div class="admin-placeholder">PHOTO</div>'}<div class="meta"><strong>${escapeHtml(p.name)}</strong><small>${escapeHtml(p.category)} · ${money(p.price)}</small></div><button class="secondary" onclick="editProduct(${p.id})">Edit</button><button class="secondary danger" onclick="deleteProduct(${p.id})">Delete</button></div>`).join('')||'<p>No products yet.</p>'}function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('loginForm').onsubmit=e=>{e.preventDefault();if($('pin').value==='2468'){$('loginCard').classList.add('hidden');$('dashboard').classList.remove('hidden');render()}else alert('Incorrect PIN.');};$('image').onchange=()=>{const f=$('image').files[0];if(!f)return;if(f.size>1200000){alert('Please choose an image under 1.2 MB for this browser-only version.');$('image').value='';return}const r=new FileReader();r.onload=()=>pendingImage=r.result;r.readAsDataURL(f)};
-$('productForm').onsubmit=e=>{e.preventDefault();const id=Number($('productId').value)||Date.now();const old=items.find(p=>p.id===id);const product={id,name:$('name').value.trim(),price:Number($('price').value),category:$('category').value,description:$('description').value.trim(),image:pendingImage||(old&&old.image)||''};if(old)items=items.map(p=>p.id===id?product:p);else items.push(product);save();e.target.reset();$('productId').value='';pendingImage='';$('formTitle').textContent='Add a product'};
-window.editProduct=id=>{const p=items.find(x=>x.id===id);if(!p)return;$('productId').value=p.id;$('name').value=p.name;$('price').value=p.price;$('category').value=p.category;$('description').value=p.description||'';pendingImage=p.image||'';$('formTitle').textContent='Edit product';window.scrollTo({top:0,behavior:'smooth'})};window.deleteProduct=id=>{if(confirm('Delete this product?')){items=items.filter(p=>p.id!==id);save()}};$('cancelEdit').onclick=()=>{$('productForm').reset();$('productId').value='';pendingImage='';$('formTitle').textContent='Add a product'};
-</script></body></html>
+
+insert into storage.buckets (id, name, public)
+values ('product-images', 'product-images', true)
+on conflict (id) do update set public = true;
+
+create policy "Public can view product images"
+on storage.objects for select
+to public
+using (bucket_id = 'product-images');
+
+create policy "Admins can upload product images"
+on storage.objects for insert
+to authenticated
+with check (
+  bucket_id = 'product-images'
+  and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+);
+
+create policy "Admins can update product images"
+on storage.objects for update
+to authenticated
+using (
+  bucket_id = 'product-images'
+  and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+)
+with check (
+  bucket_id = 'product-images'
+  and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+);
+
+create policy "Admins can delete product images"
+on storage.objects for delete
+to authenticated
+using (
+  bucket_id = 'product-images'
+  and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+);
