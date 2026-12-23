@@ -88,7 +88,7 @@ function renderProducts() {
           <h3>${name}</h3>
           <p class="product-description">${description}</p>
           <p>${money(p.price)}</p>
-          <button class="add" data-action="add" data-id="${id}">ADD TO BAG <span>＋</span></button>
+          <button class="add" data-action="details" data-id="${id}">VIEW DETAILS <span>↗</span></button>
         </div>
       </article>
     `;
@@ -101,12 +101,55 @@ grid.addEventListener("click", event => {
   const id = button.dataset.id;
   if (button.dataset.action === "wishlist") toggleWishlist(id);
   if (button.dataset.action === "add") addToCart(id);
+  if (button.dataset.action === "details") openProductDetails(id);
 });
 
 document.getElementById("cartItems").addEventListener("click", event => {
   const button = event.target.closest("button[data-action='quantity']");
   if (!button) return;
   updateQty(button.dataset.id, Number(button.dataset.change));
+});
+
+
+let activeProductId = null;
+function openProductDetails(id) {
+  const product = products.find(item => String(item.id) === String(id));
+  if (!product) return;
+  activeProductId = String(id);
+  const image = safeImageUrl(product.image_url);
+  document.getElementById("detailImage").innerHTML = image
+    ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(product.name || "Product")}" loading="lazy">`
+    : '<div class="detail-placeholder">ABBIES COLLECTION</div>';
+  document.getElementById("detailCategory").textContent = product.category || "ABBIES FIND";
+  document.getElementById("detailName").textContent = product.name || "Untitled product";
+  document.getElementById("detailPrice").textContent = money(product.price);
+  document.getElementById("detailDescription").textContent = product.description || "A lovely little find, chosen for your everyday.";
+  const modal = document.getElementById("productModal");
+  modal.classList.add("show");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("product-modal-open");
+  document.getElementById("closeProductModal").focus();
+}
+function closeProductDetails() {
+  const modal = document.getElementById("productModal");
+  if (!modal) return;
+  modal.classList.remove("show");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("product-modal-open");
+  activeProductId = null;
+}
+document.getElementById("closeProductModal").addEventListener("click", closeProductDetails);
+document.getElementById("productModal").addEventListener("click", event => {
+  if (event.target.id === "productModal") closeProductDetails();
+});
+document.getElementById("detailAddToBag").addEventListener("click", () => {
+  if (!activeProductId) return;
+  const id = activeProductId;
+  closeProductDetails();
+  addToCart(id);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeProductDetails();
 });
 
 function persistCart() {
