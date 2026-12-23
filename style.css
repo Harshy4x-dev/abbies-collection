@@ -1016,3 +1016,21 @@ footer { background:#5A1F3D; }
 .category-tile:hover .category-art{transform:rotate(0) scale(1.06);transition:transform .25s}
 @media(max-width:900px){.category-art{width:68px;height:68px;flex-basis:68px}.category-art svg{width:54px;height:54px}}
 @media(max-width:600px){.category-art{width:58px;height:58px;flex-basis:58px;border-radius:19px 19px 19px 6px}.category-art svg{width:47px;height:47px}}
+
+
+/* MOBILE NAVIGATION */
+.mobile-menu-toggle{display:none;width:42px;height:42px;border:1px solid #EAD4D8;background:#FFFAF8;color:#5A1F3D;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer}
+.mobile-menu-toggle span{display:block;width:18px;height:1.5px;background:#5A1F3D;transition:transform .2s,opacity .2s}
+@media(max-width:760px){
+ .header{position:sticky;display:flex;gap:10px;justify-content:space-between}
+ .mobile-menu-toggle{display:flex;order:3;flex:0 0 40px}
+ .header nav{display:none;position:absolute;top:100%;left:0;right:0;padding:14px 5% 18px;background:rgba(255,250,248,.98);backdrop-filter:blur(18px);border-bottom:1px solid #F7D5D9;box-shadow:0 15px 25px #5A1F3D12;flex-direction:column;gap:0;z-index:20}
+ .header.menu-open nav{display:flex}
+ .header nav a{font-size:11px;padding:13px 5px;border-bottom:1px solid #F7E8E5}
+ .header nav a:last-child{border-bottom:0}
+ .header.menu-open .mobile-menu-toggle span:first-child{transform:translateY(6.5px) rotate(45deg)}
+ .header.menu-open .mobile-menu-toggle span:nth-child(2){opacity:0}
+ .header.menu-open .mobile-menu-toggle span:last-child{transform:translateY(-6.5px) rotate(-45deg)}
+ .wishlist-page .header nav{gap:0}
+ .header .cart-button{margin-left:auto;white-space:nowrap}
+}
