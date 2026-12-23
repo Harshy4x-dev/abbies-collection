@@ -66,10 +66,11 @@ function renderProducts() {
         }
       </div>
       <div class="product-info">
-        <small>${p.category || ""}</small>
+        <small class="product-category-label">${p.category || "ABBIES FIND"}</small>
         <h3>${p.name}</h3>
+        <p class="product-description">${p.description || "A lovely little find, chosen for your everyday."}</p>
         <p>${money(p.price)}</p>
-        <button class="add" onclick="addToCart(${p.id})">ADD TO CART +</button>
+        <button class="add" onclick="addToCart(${p.id})">ADD TO BAG <span>＋</span></button>
       </div>
     </article>
   `).join("") || "<p>No products match your search.</p>";
