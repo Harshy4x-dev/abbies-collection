@@ -52,7 +52,7 @@ function renderProducts() {
   const q = document.getElementById("search").value.toLowerCase();
 
   const list = products.filter(p =>
-    (filter === "All" || p.category === filter) &&
+    (filter === "All" || String(p.category || "").toLowerCase() === filter.toLowerCase()) &&
     (p.name + " " + (p.description || "")).toLowerCase().includes(q)
   );
 
@@ -209,3 +209,13 @@ renderProducts();
 renderCart();
 updateWishlistCount();
 loadProducts();
+
+// Boutique feature shortcut
+ document.querySelectorAll("[data-select-filter]").forEach(button => {
+   button.addEventListener("click", () => {
+     filter = button.dataset.selectFilter;
+     document.querySelectorAll("#filters button").forEach(item => item.classList.toggle("active", item.dataset.filter === filter));
+     renderProducts();
+     document.getElementById("products").scrollIntoView({behavior:"smooth"});
+   });
+ });
