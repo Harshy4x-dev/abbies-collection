@@ -219,3 +219,16 @@ loadProducts();
      document.getElementById("products").scrollIntoView({behavior:"smooth"});
    });
  });
+
+
+// Branded opening loader: always releases even if product loading is slow.
+(function(){
+  const loader=document.getElementById("storeLoader");
+  if(!loader)return;
+  const dismiss=function(){
+    loader.classList.add("is-hidden");
+    window.setTimeout(function(){loader.remove();},650);
+  };
+  window.addEventListener("load",dismiss,{once:true});
+  window.setTimeout(dismiss,2400);
+})();
