@@ -15,6 +15,17 @@ const wishlist = new Set(JSON.parse(localStorage.getItem("abbies-wishlist") || "
 let filter = "All";
 
 const money = n => "₦" + Number(n).toLocaleString("en-NG");
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+}[char]));
+const safeImageUrl = value => {
+  try {
+    const url = new URL(String(value || ""), window.location.href);
+    return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
+  }
+};
 const grid = document.getElementById("productGrid");
 
 async function loadProducts() {
@@ -53,28 +64,50 @@ function renderProducts() {
 
   const list = products.filter(p =>
     (filter === "All" || String(p.category || "").toLowerCase() === filter.toLowerCase()) &&
-    (p.name + " " + (p.description || "")).toLowerCase().includes(q)
+    (String(p.name || "") + " " + String(p.description || "")).toLowerCase().includes(q)
   );
 
-  grid.innerHTML = list.map(p => `
-    <article class="product-card">
-      <button class="wishlist-button ${wishlist.has(String(p.id)) ? "saved" : ""}" onclick="toggleWishlist(${p.id})" aria-label="Save ${p.name} to wishlist" aria-pressed="${wishlist.has(String(p.id))}">${wishlist.has(String(p.id)) ? "♥" : "♡"}</button>
-      <div class="product-image" role="img" aria-label="${p.name}">
-        ${p.image_url
-          ? `<img src="${p.image_url}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">`
-          : `<span class="placeholder">PRODUCT PHOTO</span>`
-        }
-      </div>
-      <div class="product-info">
-        <small class="product-category-label">${p.category || "ABBIES FIND"}</small>
-        <h3>${p.name}</h3>
-        <p class="product-description">${p.description || "A lovely little find, chosen for your everyday."}</p>
-        <p>${money(p.price)}</p>
-        <button class="add" onclick="addToCart(${p.id})">ADD TO BAG <span>＋</span></button>
-      </div>
-    </article>
-  `).join("") || "<p>No products match your search.</p>";
+  grid.innerHTML = list.map(p => {
+    const id = escapeHtml(p.id);
+    const name = escapeHtml(p.name || "Untitled product");
+    const category = escapeHtml(p.category || "ABBIES FIND");
+    const description = escapeHtml(p.description || "A lovely little find, chosen for your everyday.");
+    const imageUrl = escapeHtml(safeImageUrl(p.image_url));
+    const saved = wishlist.has(String(p.id));
+    return `
+      <article class="product-card">
+        <button class="wishlist-button ${saved ? "saved" : ""}" data-action="wishlist" data-id="${id}" aria-label="Save ${name} to wishlist" aria-pressed="${saved}">${saved ? "♥" : "♡"}</button>
+        <div class="product-image" role="img" aria-label="${name}">
+          ${imageUrl
+            ? `<img src="${imageUrl}" alt="${name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">`
+            : `<span class="placeholder">PRODUCT PHOTO</span>`
+          }
+        </div>
+        <div class="product-info">
+          <small class="product-category-label">${category}</small>
+          <h3>${name}</h3>
+          <p class="product-description">${description}</p>
+          <p>${money(p.price)}</p>
+          <button class="add" data-action="add" data-id="${id}">ADD TO BAG <span>＋</span></button>
+        </div>
+      </article>
+    `;
+  }).join("") || "<p>No products match your search.</p>";
 }
+
+grid.addEventListener("click", event => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+  const id = button.dataset.id;
+  if (button.dataset.action === "wishlist") toggleWishlist(id);
+  if (button.dataset.action === "add") addToCart(id);
+});
+
+document.getElementById("cartItems").addEventListener("click", event => {
+  const button = event.target.closest("button[data-action='quantity']");
+  if (!button) return;
+  updateQty(button.dataset.id, Number(button.dataset.change));
+});
 
 function persistCart() {
   localStorage.setItem("abbies-cart", JSON.stringify(cart));
@@ -118,13 +151,13 @@ function renderCart() {
     ? entries.map(p => `
       <div class="cart-line">
         <div>
-          <strong>${p.name}</strong>
+          <strong>${escapeHtml(p.name || "Untitled product")}</strong>
           <small>${money(p.price)} each</small>
         </div>
         <div class="qty">
-          <button onclick="updateQty(${p.id},-1)">−</button>
+          <button data-action="quantity" data-id="${escapeHtml(p.id)}" data-change="-1" aria-label="Remove one ${escapeHtml(p.name)}">−</button>
           <span>${cart[p.id]}</span>
-          <button onclick="updateQty(${p.id},1)">+</button>
+          <button data-action="quantity" data-id="${escapeHtml(p.id)}" data-change="1" aria-label="Add one ${escapeHtml(p.name)}">+</button>
         </div>
       </div>
     `).join("")
