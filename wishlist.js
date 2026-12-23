@@ -1,3 +1,17 @@
+const mobileMenuButton = document.querySelector(".mobile-menu-toggle");
+if (mobileMenuButton) {
+ mobileMenuButton.addEventListener("click", () => {
+  const header=mobileMenuButton.closest(".header");
+  const isOpen=header.classList.toggle("menu-open");
+  mobileMenuButton.setAttribute("aria-expanded",String(isOpen));
+  mobileMenuButton.setAttribute("aria-label",isOpen?"Close navigation":"Open navigation");
+ });
+ document.querySelectorAll("#siteNavigation a").forEach(link=>link.addEventListener("click",()=>{
+  mobileMenuButton.closest(".header").classList.remove("menu-open");
+  mobileMenuButton.setAttribute("aria-expanded","false");
+  mobileMenuButton.setAttribute("aria-label","Open navigation");
+ }));
+}
 const SUPABASE_URL = "https://ctymzgbaczetiuuknlqf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_4TEKanL9oq6vnm_b5rwCjw_3apgCaFB";
 const fallbackProducts = [
