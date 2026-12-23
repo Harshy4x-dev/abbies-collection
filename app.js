@@ -10,7 +10,8 @@ const fallbackProducts = [
 ];
 
 let products = fallbackProducts;
-const cart = {};
+const cart = JSON.parse(localStorage.getItem("abbies-cart") || "{}");
+const wishlist = new Set(JSON.parse(localStorage.getItem("abbies-wishlist") || "[]"));
 let filter = "All";
 
 const money = n => "₦" + Number(n).toLocaleString("en-NG");
@@ -57,6 +58,7 @@ function renderProducts() {
 
   grid.innerHTML = list.map(p => `
     <article class="product-card">
+      <button class="wishlist-button ${wishlist.has(String(p.id)) ? "saved" : ""}" onclick="toggleWishlist(${p.id})" aria-label="Save ${p.name} to wishlist" aria-pressed="${wishlist.has(String(p.id))}">${wishlist.has(String(p.id)) ? "♥" : "♡"}</button>
       <div class="product-image" role="img" aria-label="${p.name}">
         ${p.image_url
           ? `<img src="${p.image_url}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">`
@@ -73,8 +75,18 @@ function renderProducts() {
   `).join("") || "<p>No products match your search.</p>";
 }
 
+function persistCart() {
+  localStorage.setItem("abbies-cart", JSON.stringify(cart));
+}
+function toggleWishlist(id) {
+  const key = String(id);
+  wishlist.has(key) ? wishlist.delete(key) : wishlist.add(key);
+  localStorage.setItem("abbies-wishlist", JSON.stringify([...wishlist]));
+  renderProducts();
+}
 function addToCart(id) {
   cart[id] = (cart[id] || 0) + 1;
+  persistCart();
   renderCart();
   document.getElementById("cartDrawer").classList.add("open");
   document.getElementById("overlay").classList.add("show");
@@ -83,6 +95,7 @@ function addToCart(id) {
 function updateQty(id, n) {
   cart[id] = (cart[id] || 0) + n;
   if (cart[id] <= 0) delete cart[id];
+  persistCart();
   renderCart();
 }
 
@@ -180,6 +193,7 @@ document.getElementById("checkoutForm").onsubmit = e => {
   alert("Your order details are ready in WhatsApp. Tap Send there to submit your order.");
 
   Object.keys(cart).forEach(k => delete cart[k]);
+  persistCart();
   renderCart();
   e.target.reset();
 };
