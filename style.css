@@ -1034,3 +1034,20 @@ footer { background:#5A1F3D; }
  .wishlist-page .header nav{gap:0}
  .header .cart-button{margin-left:auto;white-space:nowrap}
 }
+
+/* PRODUCT DETAIL EXPERIENCE */
+.product-modal-wrap{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(50,27,40,.58);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.product-modal-wrap.show{display:flex}
+.product-modal{position:relative;width:min(850px,100%);max-height:min(88vh,760px);overflow:auto;display:grid;grid-template-columns:1fr 1fr;background:#FFFAF8;border:1px solid #F2D9DC;box-shadow:0 30px 90px #321B2840}
+.product-modal-close{position:absolute;right:13px;top:13px;z-index:2;width:38px;height:38px;border:1px solid #EAD4D8;border-radius:50%;background:rgba(255,250,248,.94);color:#5A1F3D;font-size:25px;cursor:pointer}
+.product-modal-image{min-height:440px;background:linear-gradient(145deg,#FCE8E9,#EAD8C9)}
+.product-modal-image img{display:block;width:100%;height:100%;min-height:440px;object-fit:cover}
+.detail-placeholder{height:100%;min-height:440px;display:grid;place-items:center;color:#A66C79;font-size:10px;letter-spacing:3px}
+.product-modal-copy{align-self:center;padding:54px 42px}
+.product-modal-copy h2{margin:12px 0;color:#5A1F3D;font:600 clamp(29px,4vw,43px)/1.1 'Playfair Display',serif}
+.product-modal-price{margin:16px 0;color:#8D365D;font-size:20px;font-weight:700}
+.product-modal-description{margin:0 0 28px;color:#806C76;font-size:13px;line-height:1.9;white-space:pre-line}
+.product-modal-note{margin:14px 0 0;color:#9A7884;font-size:10px;text-align:center}
+body.product-modal-open{overflow:hidden}
+.product-card .add{width:100%}
+@media(max-width:650px){.product-modal-wrap{padding:12px;align-items:flex-end}.product-modal{grid-template-columns:1fr;max-height:90vh}.product-modal-image,.product-modal-image img,.detail-placeholder{min-height:245px;height:245px}.product-modal-copy{padding:25px 23px 28px}.product-modal-copy h2{font-size:30px}.product-modal-price{font-size:18px}.product-modal-close{right:10px;top:10px}}
