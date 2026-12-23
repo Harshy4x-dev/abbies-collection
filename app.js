@@ -1,6 +1,7 @@
 
 const SUPABASE_URL = "https://ctymzgbaczetiuuknlqf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_4TEKanL9oq6vnm_b5rwCjw_3apgCaFB";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const fallbackProducts = [
   {id:1,name:"Lip Mask",category:"Skincare",price:1000,description:"A simple beauty-care essential."},
@@ -264,13 +265,30 @@ document.getElementById("closeCheckout").onclick = () => {
   document.getElementById("checkoutModal").classList.remove("show");
 };
 
-document.getElementById("checkoutForm").onsubmit = e => {
+document.getElementById("checkoutForm").onsubmit = async e => {
   e.preventDefault();
-
   const f = new FormData(e.target);
   const lines = products.filter(p => cart[p.id]);
-  const total = lines.reduce((s, p) => s + p.price * cart[p.id], 0);
+  const total = lines.reduce((s, p) => s + Number(p.price) * cart[p.id], 0);
   const orderId = "ABB" + Date.now().toString().slice(-7);
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+  const customer = sessionData.session?.user;
+
+  if (customer) {
+    const { data: order, error: orderError } = await supabaseClient.from("customer_orders").insert({
+      user_id: customer.id, order_number: orderId,
+      customer_name: String(f.get("name") || "").trim(),
+      phone: String(f.get("phone") || "").trim(),
+      delivery_address: String(f.get("address") || "").trim(),
+      payment_method: String(f.get("payment") || ""),
+      order_note: String(f.get("note") || "").trim() || null,
+      total_amount: total
+    }).select("id").single();
+    if (orderError) { alert("We could not save this order to your account yet. Please try again. " + orderError.message); return; }
+    const orderItems = lines.map(p => ({order_id:order.id,product_id:Number.isFinite(Number(p.id))?Number(p.id):null,product_name:String(p.name||"Product"),unit_price:Number(p.price),quantity:cart[p.id],line_total:Number(p.price)*cart[p.id]}));
+    const { error: itemsError } = await supabaseClient.from("customer_order_items").insert(orderItems);
+    if (itemsError) { alert("Order record created, but its item list could not be saved. Contact the store with order " + orderId + ". " + itemsError.message); return; }
+  }
 
   const msg = [
     "NEW ABBIES COLLECTION ORDER",
@@ -285,16 +303,11 @@ document.getElementById("checkoutForm").onsubmit = e => {
   ].join("\n");
 
   window.open("https://wa.me/2349028492810?text=" + encodeURIComponent(msg), "_blank");
-
   document.getElementById("checkoutModal").classList.remove("show");
-  alert("Your order details are ready in WhatsApp. Tap Send there to submit your order.");
-
+  alert(customer ? "Order saved to your account. Tap Send in WhatsApp to submit it to the store." : "Your order details are ready in WhatsApp. Tap Send there to submit. Sign in to keep an order history.");
   Object.keys(cart).forEach(k => delete cart[k]);
-  persistCart();
-  renderCart();
-  e.target.reset();
+  persistCart(); renderCart(); e.target.reset();
 };
-
 document.getElementById("year").textContent = new Date().getFullYear();
 
 renderProducts();
