@@ -828,13 +828,13 @@ footer > small {
 
 /* ABBIE'S COLLECTION — PREMIUM REFRESH */
 :root {
-  --brand-burgundy: #F2A7B0; --brand-burgundy-light: #FCE8E9; --brand-burgundy-pale: #FFF4F1;
+  --brand-burgundy: #8D365D; --brand-burgundy-light: #FCE8E9; --brand-burgundy-pale: #FFF4F1;
   --brand-pink: #F2A7B0; --brand-pink-light: #F7D5D9; --cream: #FFF4F1; --ivory: #FFFAF8;
   --nude: #F7E8E5; --deep: #5A1F3D; --ink: #5A1F3D; --muted: #8A747E;
 }
 body { background:var(--cream); letter-spacing:.01em; }
 .announcement { background:#5A1F3D; letter-spacing:2.4px; padding:12px; }
-.header { background:rgba(255,253,250,.88); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-bottom:1px solid rgba(184,154,112,.22); }
+.header { background:rgba(255,253,250,.88); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-bottom:1px solid rgba(90,31,61,.16); }
 nav a { font-size:11px; letter-spacing:.06em; text-transform:uppercase; }
 .cart-button { border-radius:3px; letter-spacing:.08em; }
 .hero { min-height:570px; padding:88px 10%; background:radial-gradient(circle at 78% 35%,#FCE8E9 0,transparent 34%),linear-gradient(112deg,#FFF4F1 0%,#FCE8E9 58%,#F7E8E5 100%); }
@@ -939,3 +939,24 @@ footer { background:#5A1F3D; }
 @keyframes loaderPulse{50%{transform:scale(1.06);box-shadow:0 0 0 9px #8D365D12}}
 @media(max-width:760px){.campaign-hero{grid-template-columns:1fr;padding:42px 6% 74px;gap:28px}.campaign-copy{padding:0}.campaign-copy h1{font-size:clamp(43px,11vw,61px)}.campaign-copy>p:not(.eyebrow){font-size:13px}.campaign-visual{height:390px;margin:0 12px 0 18px}.campaign-stamp{left:-20px;width:88px;height:88px;font-size:14px}.campaign-caption{right:-12px;bottom:16px;font-size:9px;padding:13px}.campaign-proof{gap:10px;margin-top:28px;font-size:9px}.campaign-bottomline{left:6%;right:6%;gap:10px}.campaign-bottomline span{font-size:7px;letter-spacing:1px}.campaign-bottomline span:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){.loader-monogram,.loader-track i{animation:none}.store-loader{transition:none}}
+
+
+/* BRAND ALIGNMENT — BURGUNDY, IVORY & SOFT PINK */
+:root {
+  --brand-burgundy: #8D365D;
+  --brand-burgundy-light: #FCE8E9;
+  --brand-burgundy-pale: #FFF4F1;
+  --brand-pink: #F2A7B0;
+  --brand-pink-light: #F7D5D9;
+  --cream: #FFF4F1;
+  --ivory: #FFFAF8;
+  --deep: #5A1F3D;
+  --ink: #321B28;
+  --muted: #806C76;
+}
+.header { border-bottom-color: rgba(90,31,61,.16); }
+.search { border-bottom-color: var(--brand-pink); color: var(--brand-burgundy); }
+.eyebrow, .product-info small, .active-link { color: var(--brand-burgundy); }
+.filters button:hover, .add:hover { border-color: var(--brand-burgundy); }
+.promise { background: #FCE8E9; border-color: #F7D5D9; }
+.boutique-feature { border-color: #F7D5D9; }
