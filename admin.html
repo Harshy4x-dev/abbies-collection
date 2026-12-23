@@ -9,8 +9,14 @@
 <meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/logo.svg">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#5A1F3D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Abbie’s Collection">
 
-<meta name="theme-color" content="#f7dce4">
+
 
 <title>ABBIES COLLECTION | Admin Dashboard</title>
 
@@ -28,7 +34,7 @@
 
 .admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 
-.admin-card{background:#fff;padding:24px;margin:22px 0;border:1px solid #f0dfe5;box-shadow:0 10px 35px #5c303f0a}
+.admin-card{background:#fff;padding:24px;margin:22px 0;border:1px solid #F7D5D9;box-shadow:0 10px 35px #5A1F3D0a}
 
 .admin-card h1,.admin-card h2{font-family:'Playfair Display',serif;color:#5c303f}
 
@@ -36,7 +42,7 @@
 
 .admin-form label{font-size:12px;color:#5c303f;font-weight:700;display:grid;gap:7px}
 
-.admin-form input,.admin-form textarea,.admin-form select{padding:12px;border:1px solid #e6d4db;background:#fffaf7;font:inherit;min-width:0}
+.admin-form input,.admin-form textarea,.admin-form select{padding:12px;border:1px solid #F2A7B0;background:#FFFAF8;font:inherit;min-width:0}
 
 .admin-form .wide{grid-column:1/-1}
 
@@ -46,19 +52,19 @@
 
 .admin-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #f0dfe5;background:#fffaf7}
 
-.admin-item img,.admin-placeholder{width:58px;height:58px;object-fit:cover;background:#f4d5df;display:grid;place-items:center;color:#8b596a;font-size:9px;flex-shrink:0}
+.admin-item img,.admin-placeholder{width:58px;height:58px;object-fit:cover;background:#F7D5D9;display:grid;place-items:center;color:#8D365D;font-size:9px;flex-shrink:0}
 
 .admin-item .meta{flex:1;min-width:0}
 
 .admin-item strong{display:block;color:#5c303f}
 
-.admin-item small{color:#786c72}
+.admin-item small{color:#806C76}
 
 .secondary{border:1px solid #5c303f;background:white;color:#5c303f;padding:10px 14px;cursor:pointer;font-weight:700}
 
 .danger{border-color:#b54d66;color:#b54d66}
 
-.notice{background:#fff1f4;border-left:3px solid #c96f8c;padding:12px;font-size:12px;line-height:1.6;color:#5c303f}
+.notice{background:#FCE8E9;border-left:3px solid #F2A7B0;padding:12px;font-size:12px;line-height:1.6;color:#5c303f}
 
 .hidden{display:none!important}
 
@@ -90,6 +96,16 @@
 
 }
 
+
+.admin-card h1,.admin-card h2,.admin-form label,.admin-top h1,
+.admin-item strong,.secondary { color:#5A1F3D; }
+.admin-card { border-color:#F7D5D9; box-shadow:0 10px 35px #5A1F3D0A; }
+.admin-item { border-color:#F7D5D9; background:#FFFAF8; }
+.admin-form input,.admin-form textarea,.admin-form select,
+.login-form input { border-color:#F2A7B0; background:#FFFAF8; color:#321B28; }
+.secondary { border-color:#5A1F3D; }
+.notice,.status { background:#FCE8E9; color:#5A1F3D; }
+.status { border-left:3px solid #F2A7B0; }
 </style>
 
 </head>
@@ -186,7 +202,7 @@
 
             <option>Beauty</option>
 
-            <option>Accessories</option>
+            <option>Accessories</option>\n            <option>Boutique</option>
 
             <option>Lifestyle</option>
 

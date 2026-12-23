@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/logo.svg">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#5A1F3D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Abbie’s Collection">
+<title>Your Wishlist | ABBIES COLLECTION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="wishlist-page">
+<div class="announcement">A LITTLE SOMETHING YOU LOVE. <span>♡</span></div>
+<header class="header">
+<a class="brand" href="index.html"><img src="/logo.svg" alt="ABBIES COLLECTION" style="height:54px;width:auto;object-fit:contain;"></a>
+<nav id="siteNavigation"><a href="index.html#products">Shop</a><a href="account.html">My Account</a><a class="active-link" href="wishlist.html">Wishlist</a><a href="index.html#about">Our Story</a><a href="index.html#contact">Contact</a></nav>
+<button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+<a class="cart-button wishlist-back" href="index.html#products">CONTINUE SHOPPING ↗</a>
+</header>
+<main>
+<section class="wishlist-hero">
+<p class="eyebrow">YOUR PERSONAL EDIT</p>
+<h1>Things you <em>love.</em></h1>
+<p>Keep your favourite finds close. Your saved items stay on this device.</p>
+</section>
+<section class="wishlist-content">
+<div class="wishlist-heading"><div><p class="eyebrow">SAVED FOR LATER</p><h2>Your wishlist <span id="savedCount">0</span></h2></div><button id="clearWishlist" class="text-action" type="button">Clear wishlist</button></div>
+<div id="wishlistGrid" class="product-grid"></div>
+<div id="wishlistEmpty" class="wishlist-empty" hidden>
+<div class="empty-heart">♡</div><h2>Your wishlist is waiting.</h2><p>Tap the heart on any product to save it here for later.</p>
+<a class="primary" href="index.html#products">DISCOVER THE COLLECTION ↗</a>
+</div>
+</section>
+</main>
+<footer><a class="brand" href="index.html"><span class="brand-mark">A</span><span>ABBIES <small>COLLECTION</small></span></a><p>Look Good. Feel Good. Spend Less.</p><small>© <span id="year"></span> ABBIES COLLECTION. All rights reserved.</small></footer>
+<script src="wishlist.js"></script>
+</body></html>
