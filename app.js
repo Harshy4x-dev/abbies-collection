@@ -78,10 +78,15 @@ function renderProducts() {
 function persistCart() {
   localStorage.setItem("abbies-cart", JSON.stringify(cart));
 }
+function updateWishlistCount() {
+  const count = document.getElementById("wishlistCount");
+  if (count) count.textContent = wishlist.size;
+}
 function toggleWishlist(id) {
   const key = String(id);
   wishlist.has(key) ? wishlist.delete(key) : wishlist.add(key);
   localStorage.setItem("abbies-wishlist", JSON.stringify([...wishlist]));
+  updateWishlistCount();
   renderProducts();
 }
 function addToCart(id) {
@@ -202,4 +207,5 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 renderProducts();
 renderCart();
+updateWishlistCount();
 loadProducts();
