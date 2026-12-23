@@ -901,3 +901,12 @@ footer { background:#292321; }
  .wishlist-actions { grid-template-columns:1fr; gap:2px; }
  .remove-item { padding:7px; }
 }
+
+/* BOUTIQUE EDIT */
+.boutique-feature{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:34px 0 28px;padding:34px 38px;border:1px solid #ead9d2;background:linear-gradient(115deg,#f6e9e3 0%,#fbf6ef 58%,#efe0dc 100%);position:relative;overflow:hidden}
+.boutique-feature:after{content:"B";position:absolute;right:24%;top:-52px;font:200px/1 'Playfair Display',serif;color:#b98d8720;pointer-events:none}
+.boutique-feature h2{margin:8px 0;color:var(--deep);font:600 clamp(27px,3.6vw,40px)/1.12 'Playfair Display',serif}
+.boutique-feature h2 em{color:#b77f8c}
+.boutique-feature p:not(.eyebrow){max-width:440px;color:var(--muted);font-size:13px;line-height:1.7}
+.boutique-feature .primary{white-space:nowrap;z-index:1}
+@media(max-width:650px){.boutique-feature{align-items:flex-start;flex-direction:column;padding:25px 22px;gap:12px}.boutique-feature:after{right:4%;top:0;font-size:140px}}
