@@ -4,11 +4,11 @@
 }
 
 :root {
-  --lavender: #8D365D;
-  --lavender-light: #FCE8E9;
-  --lavender-pale: #FFF4F1;
-  --gold: #F2A7B0;
-  --gold-light: #F7D5D9;
+  --brand-burgundy: #8D365D;
+  --brand-burgundy-light: #FCE8E9;
+  --brand-burgundy-pale: #FFF4F1;
+  --brand-pink: #F2A7B0;
+  --brand-pink-light: #F7D5D9;
   --cream: #FFF4F1;
   --ivory: #FFFAF8;
   --nude: #F7D5D9;
@@ -43,7 +43,7 @@ button, input, textarea, select {
 }
 
 .announcement span {
-  color: var(--gold);
+  color: var(--brand-pink);
   margin-left: 8px;
 }
 
@@ -57,7 +57,7 @@ button, input, textarea, select {
   position: sticky;
   top: 0;
   z-index: 5;
-  border-bottom: 1px solid var(--gold-light);
+  border-bottom: 1px solid var(--brand-pink-light);
 }
 
 .brand {
@@ -81,7 +81,7 @@ button, input, textarea, select {
 .brand-mark {
   width: 37px;
   height: 37px;
-  border: 1px solid var(--gold);
+  border: 1px solid var(--brand-pink);
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -102,7 +102,7 @@ nav a {
 }
 
 nav a:hover {
-  color: var(--lavender);
+  color: var(--brand-burgundy);
 }
 
 .cart-button {
@@ -118,12 +118,12 @@ nav a:hover {
 }
 
 .cart-button:hover {
-  background: var(--lavender);
-  border-color: var(--lavender);
+  background: var(--brand-burgundy);
+  border-color: var(--brand-burgundy);
 }
 
 .cart-button span {
-  background: var(--gold-light);
+  background: var(--brand-pink-light);
   color: var(--deep);
   border-radius: 50%;
   padding: 3px 7px;
@@ -189,8 +189,8 @@ h2 em {
 }
 
 .primary:hover {
-  background: var(--lavender);
-  border-color: var(--lavender);
+  background: var(--brand-burgundy);
+  border-color: var(--brand-burgundy);
   color: var(--deep);
   transform: translateY(-2px);
 }
@@ -224,7 +224,7 @@ h2 em {
   color: var(--deep);
   transform: rotate(6deg);
   box-shadow: 0 12px 35px #5A1F3D20;
-  border: 1px solid var(--gold-light);
+  border: 1px solid var(--brand-pink-light);
 }
 
 .sparkle {
@@ -232,7 +232,7 @@ h2 em {
   right: 10%;
   top: 5%;
   font-size: 50px;
-  color: var(--gold);
+  color: var(--brand-pink);
 }
 
 /* INTRODUCTION */
@@ -279,7 +279,7 @@ h2 em {
 }
 
 .search {
-  border-bottom: 1px solid var(--gold);
+  border-bottom: 1px solid var(--brand-pink);
   padding: 10px;
   display: flex;
   gap: 8px;
@@ -304,7 +304,7 @@ h2 em {
 }
 
 .filters button {
-  border: 1px solid var(--gold-light);
+  border: 1px solid var(--brand-pink-light);
   background: var(--ivory);
   padding: 10px 17px;
   border-radius: 30px;
@@ -316,7 +316,7 @@ h2 em {
 }
 
 .filters button:hover {
-  border-color: var(--lavender);
+  border-color: var(--brand-burgundy);
   color: var(--deep);
 }
 
@@ -400,7 +400,7 @@ h2 em {
 
 .add {
   width: 100%;
-  border: 1px solid var(--gold);
+  border: 1px solid var(--brand-pink);
   background: transparent;
   color: var(--deep);
   padding: 12px;
@@ -420,7 +420,7 @@ h2 em {
 /* STORE PROMISE */
 
 .promise {
-  background: var(--lavender-pale);
+  background: var(--brand-burgundy-pale);
   padding: 55px 8%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -432,7 +432,7 @@ h2 em {
 
 .promise span {
   font-size: 29px;
-  color: var(--gold);
+  color: var(--brand-pink);
 }
 
 .promise h3 {
@@ -477,12 +477,12 @@ footer .brand {
 }
 
 footer .brand-mark {
-  border-color: var(--gold);
+  border-color: var(--brand-pink);
 }
 
 footer p {
   font: italic 14px 'Playfair Display', serif;
-  color: var(--gold-light);
+  color: var(--brand-pink-light);
 }
 
 footer > small {
@@ -530,7 +530,7 @@ footer > small {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--gold-light);
+  border-bottom: 1px solid var(--brand-pink-light);
 }
 
 .drawer-head h2,
@@ -578,7 +578,7 @@ footer > small {
 }
 
 .qty button {
-  border: 1px solid var(--gold-light);
+  border: 1px solid var(--brand-pink-light);
   background: white;
   width: 27px;
   height: 27px;
@@ -587,7 +587,7 @@ footer > small {
 }
 
 .cart-bottom {
-  border-top: 1px solid var(--gold-light);
+  border-top: 1px solid var(--brand-pink-light);
   padding-top: 18px;
 }
 
@@ -632,7 +632,7 @@ footer > small {
   width: min(520px, 100%);
   max-height: 95dvh;
   overflow: auto;
-  border: 1px solid var(--gold-light);
+  border: 1px solid var(--brand-pink-light);
 }
 
 .modal-close {
@@ -663,16 +663,16 @@ footer > small {
   background: white;
   font: inherit;
   font-size: 12px;
-  outline-color: var(--lavender);
+  outline-color: var(--brand-burgundy);
   color: var(--deep);
 }
 
 .bank {
-  background: var(--lavender-pale);
+  background: var(--brand-burgundy-pale);
   padding: 15px;
   font-size: 12px;
   color: var(--deep);
-  border-left: 3px solid var(--gold);
+  border-left: 3px solid var(--brand-pink);
 }
 
 .bank p {
@@ -828,8 +828,8 @@ footer > small {
 
 /* ABBIE'S COLLECTION — PREMIUM REFRESH */
 :root {
-  --lavender: #F2A7B0; --lavender-light: #FCE8E9; --lavender-pale: #FFF4F1;
-  --gold: #F2A7B0; --gold-light: #F7D5D9; --cream: #FFF4F1; --ivory: #FFFAF8;
+  --brand-burgundy: #F2A7B0; --brand-burgundy-light: #FCE8E9; --brand-burgundy-pale: #FFF4F1;
+  --brand-pink: #F2A7B0; --brand-pink-light: #F7D5D9; --cream: #FFF4F1; --ivory: #FFFAF8;
   --nude: #F7E8E5; --deep: #5A1F3D; --ink: #5A1F3D; --muted: #8A747E;
 }
 body { background:var(--cream); letter-spacing:.01em; }
@@ -903,7 +903,7 @@ footer { background:#5A1F3D; }
 }
 
 /* BOUTIQUE EDIT */
-.boutique-feature{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:34px 0 28px;padding:34px 38px;border:1px solid #ead9d2;background:linear-gradient(115deg,#FFF0EF 0%,#FFF4F1 58%,#F7E8E5 100%);position:relative;overflow:hidden}
+.boutique-feature{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:34px 0 28px;padding:34px 38px;border:1px solid #F7D5D9;background:linear-gradient(115deg,#FFF0EF 0%,#FFF4F1 58%,#F7E8E5 100%);position:relative;overflow:hidden}
 .boutique-feature:after{content:"B";position:absolute;right:24%;top:-52px;font:200px/1 'Playfair Display',serif;color:#5A1F3D20;pointer-events:none}
 .boutique-feature h2{margin:8px 0;color:var(--deep);font:600 clamp(27px,3.6vw,40px)/1.12 'Playfair Display',serif}
 .boutique-feature h2 em{color:#8D365D}
@@ -919,7 +919,7 @@ footer { background:#5A1F3D; }
 .campaign-copy h1 em{color:#8D365D}
 .campaign-copy>p:not(.eyebrow){max-width:450px;color:#8A747E;font-size:14px;line-height:1.9;margin:0 0 28px}
 .campaign-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.secondary-cta{color:var(--deep);font-size:10px;font-weight:700;letter-spacing:1.2px;text-decoration:none;border-bottom:1px solid var(--gold);padding:15px 0}
+.secondary-cta{color:var(--deep);font-size:10px;font-weight:700;letter-spacing:1.2px;text-decoration:none;border-bottom:1px solid var(--brand-pink);padding:15px 0}
 .campaign-proof{display:flex;gap:18px;flex-wrap:wrap;margin-top:42px;color:#8A747E;font-size:10px}
 .campaign-visual{height:475px;position:relative;overflow:visible}
 .campaign-visual>img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;box-shadow:0 25px 65px #5A1F3D1C}
