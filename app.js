@@ -60,7 +60,7 @@ function renderProducts() {
       <div class="product-image" role="img" aria-label="${p.name}">
         ${p.image_url
           ? `<img src="${p.image_url}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">`
-          : `<span class="placeholder">PRODUCT PHOTO</span>`
+          : `<span class="placeholder"><strong>ABBIE’S</strong><small>IMAGE COMING SOON</small></span>`
         }
       </div>
       <div class="product-info">
@@ -70,7 +70,7 @@ function renderProducts() {
         <button class="add" onclick="addToCart(${p.id})">ADD TO CART +</button>
       </div>
     </article>
-  `).join("") || "<p>No products match your search.</p>";
+  `).join("") || `<div class="empty-state"><span>THE ABBIE EDIT</span><p>No pieces found for “${q}”. Try another search or category.</p></div>`;
 }
 
 function addToCart(id) {
@@ -109,7 +109,7 @@ function renderCart() {
         </div>
       </div>
     `).join("")
-    : "<p class='tiny'>Your cart is empty. Add something lovely.</p>";
+    : "<div class='empty-cart'><span>YOUR EDIT STARTS HERE</span><p>Your cart is waiting for its first find.</p></div>";
 
   document.getElementById("checkoutBtn").disabled = !count;
   document.getElementById("checkoutBtn").style.opacity = count ? 1 : .5;
