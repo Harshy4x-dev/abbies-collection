@@ -876,3 +876,79 @@ footer > small {
   .product-info p { font-size:13px; }
   .add { padding:11px 8px; font-size:8px; letter-spacing:.8px; }
 }
+
+
+/* ABBIE'S COLLECTION — distinctive signature art direction */
+.announcement {
+  display:flex; justify-content:center; align-items:center; gap:18px;
+  background:linear-gradient(100deg,#32113F,#8D145F 52%,#FF2E88);
+  color:#fff; padding:12px 16px; letter-spacing:1.7px;
+}
+.announcement span:first-child { font-weight:800; color:#FFB02E; }
+.announcement-detail { font-size:9px; opacity:.92; }
+.hero {
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(255,46,136,.24),transparent 35%),
+    radial-gradient(ellipse at 68% 82%,rgba(255,176,46,.22),transparent 32%),
+    linear-gradient(120deg,#FFF8FC 0%,#FFE1EF 48%,#E5D7FF 100%);
+}
+.hero-art {
+  height:370px; position:relative; display:grid; place-items:center;
+  isolation:isolate;
+}
+.hero-orbit {
+  position:absolute; width:290px; height:290px; border-radius:50%;
+  border:1px solid rgba(255,46,136,.55); transform:rotate(-28deg) scaleX(.76);
+}
+.hero-orbit-one { box-shadow:0 0 0 18px rgba(255,46,136,.055),0 0 0 38px rgba(255,176,46,.07); }
+.hero-orbit-two { width:225px;height:340px;border-color:rgba(120,53,180,.5);transform:rotate(42deg) scaleX(.7); }
+.hero-monogram {
+  width:210px;height:210px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#FF2E88,#8B27B8 65%,#32113F);
+  color:#fff;font:italic 900 108px/.9 'Playfair Display',serif;
+  letter-spacing:-13px;padding-right:12px;
+  box-shadow:0 28px 70px rgba(91,21,91,.25),inset 0 2px 12px rgba(255,255,255,.45);
+}
+.hero-monogram span { color:#FFB02E;font-size:68px;transform:translate(-4px,14px); }
+.hero-stamp {
+  position:absolute;right:2%;top:9%;padding:15px 19px;
+  background:#FFB02E;color:#32113F;font-size:10px;font-weight:900;
+  line-height:1.25;letter-spacing:2px;transform:rotate(8deg);
+  box-shadow:0 12px 30px rgba(50,17,63,.15);
+}
+.hero-caption {
+  position:absolute;bottom:2%;left:5%;font-size:9px;font-weight:800;
+  letter-spacing:3px;color:#8D145F;
+}
+.promise-index {
+  display:block!important;font:800 9px 'DM Sans',sans-serif!important;
+  color:#C21868!important;letter-spacing:2px;margin-bottom:18px;
+}
+.promise > div { border-top:2px solid #FF2E88; }
+.empty-state,.empty-cart {
+  padding:34px 20px;text-align:center;border-radius:18px;
+  background:linear-gradient(135deg,rgba(255,213,231,.65),rgba(217,197,255,.55));
+  color:var(--deep);
+}
+.empty-state > span,.empty-cart > span {
+  font-size:9px;font-weight:900;letter-spacing:2px;color:#C21868;
+}
+.empty-state p,.empty-cart p { font-size:13px;line-height:1.7; }
+.product-image .placeholder {
+  inset:auto 12px 12px;display:flex;flex-direction:column;align-items:flex-start;
+  gap:3px;width:max-content;max-width:calc(100% - 24px);
+  color:#32113F;background:rgba(255,255,255,.86);
+}
+.product-image .placeholder strong {font-size:10px;letter-spacing:2px;}
+.product-image .placeholder small {font-size:8px;letter-spacing:1px;}
+@media(max-width:760px) {
+  .announcement {gap:8px;flex-wrap:wrap;padding:10px;}
+  .announcement-detail {font-size:8px;}
+  .hero-art {height:285px;}
+  .hero-orbit-one {width:225px;height:225px;}
+  .hero-orbit-two {width:180px;height:275px;}
+  .hero-monogram {width:165px;height:165px;font-size:84px;}
+  .hero-monogram span {font-size:54px;}
+  .hero-stamp {right:0;top:6%;padding:11px 13px;font-size:8px;}
+  .hero-caption {font-size:8px;left:0;}
+}
