@@ -952,3 +952,45 @@ footer > small {
   .hero-stamp {right:0;top:6%;padding:11px 13px;font-size:8px;}
   .hero-caption {font-size:8px;left:0;}
 }
+
+
+/* Abbie's Collection — custom storefront and studio templates */
+.brand-logo{display:block;width:clamp(150px,19vw,215px);height:auto;max-height:58px;object-fit:contain}
+footer .brand-logo{width:190px;max-height:54px}
+.header{background:rgba(255,248,252,.84);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid rgba(255,46,136,.2)}
+.product-card{border:1px solid rgba(154,38,184,.16);border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.94),rgba(255,240,246,.88));box-shadow:0 12px 35px rgba(50,17,63,.07)}
+.product-card:hover{box-shadow:0 22px 48px rgba(194,24,104,.17);border-color:rgba(255,46,136,.4)}
+.product-image{border-radius:17px;margin:9px 9px 0;background:radial-gradient(circle at 25% 20%,#fff 0,transparent 28%),linear-gradient(135deg,#FFB4D2,#D8B9FF 58%,#FFCB75)}
+.product-image:before{content:none}
+.product-info{padding:18px 17px 19px}
+.product-info small{display:inline-flex;padding:6px 9px;border-radius:99px;background:#FFE0EE;color:#9B155D;font-weight:800}
+.product-info h3{font-size:18px;letter-spacing:-.2px}
+.product-info p{font-size:16px;font-weight:800;color:#8D145F}
+.add{background:linear-gradient(100deg,#32113F,#8D145F 62%,#FF2E88);color:#fff;border:0;border-radius:12px;letter-spacing:1.2px}
+.add:hover{background:linear-gradient(100deg,#FF2E88,#FF9F1C);color:#32113F}
+.admin-brandbar{max-width:1120px;margin:24px auto 0;padding:0 22px}
+.admin-brandbar img{display:block;width:205px;height:auto}
+.admin-announcement{justify-content:center;background:linear-gradient(100deg,#32113F,#8D145F 60%,#FF2E88)}
+.admin-wrap{max-width:1120px;padding:25px 22px 70px}
+.admin-top{align-items:center}
+.admin-wrap>.admin-top:first-child{padding:24px 0 28px;border-bottom:1px solid rgba(255,46,136,.2)}
+.admin-wrap>.admin-top:first-child h1{font:700 clamp(30px,4vw,46px)/1.05 'Playfair Display',serif;color:#32113F;margin:8px 0}
+.admin-card{background:rgba(255,255,255,.78);backdrop-filter:blur(18px);border:1px solid rgba(255,46,136,.18);border-radius:22px;box-shadow:0 18px 50px rgba(50,17,63,.07);padding:26px}
+.admin-card h1,.admin-card h2{color:#32113F}
+.admin-card h2{font-size:25px}
+.admin-form input,.admin-form textarea,.admin-form select,.login-form input{border:1px solid #E8C9DA;border-radius:11px;background:#FFFAFD;padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.admin-form input:focus,.admin-form textarea:focus,.admin-form select:focus,.login-form input:focus{border-color:#FF2E88;box-shadow:0 0 0 3px rgba(255,46,136,.12)}
+.admin-form label,.login-form label{color:#32113F}
+.admin-item{border:1px solid rgba(154,38,184,.16);border-radius:15px;background:linear-gradient(110deg,#fff,#FFF5FA);padding:13px}
+.admin-item img,.admin-placeholder{width:68px;height:68px;border-radius:12px;background:linear-gradient(135deg,#FFB4D2,#D8B9FF);color:#32113F}
+.admin-placeholder{display:flex;flex-direction:column;gap:2px;font:italic 25px 'Playfair Display',serif}
+.admin-placeholder small{font:700 7px 'DM Sans',sans-serif;letter-spacing:1px}
+.admin-item strong{color:#32113F}
+.admin-item small{color:#766A78}
+.secondary{border:1px solid #DDB6D0;border-radius:10px;color:#8D145F;background:#fff;padding:10px 14px}
+.secondary:hover{background:#FFF0F6;border-color:#FF2E88}
+.notice{background:linear-gradient(100deg,#FFF0F6,#F2E9FF);border-left:3px solid #FF2E88;border-radius:0 12px 12px 0;color:#4A254F}
+.status{border-radius:10px;background:#FFF0F6;color:#4A254F}
+.status.success{background:#EAF8EE;color:#246B35}
+.status.error{background:#FFF0F0;color:#A32C43}
+@media(max-width:600px){.brand-logo{width:145px;max-height:48px}.admin-brandbar img{width:155px}.admin-card{padding:17px}}
