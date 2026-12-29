@@ -10,7 +10,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta name="theme-color" content="#f7dce4">
+<meta name="theme-color" content="#32113F">
 
 <title>ABBIES COLLECTION | Admin Dashboard</title>
 
@@ -19,6 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -96,7 +97,7 @@
 
 <body>
 
-<div class="announcement">ABBIES COLLECTION · STORE MANAGEMENT</div>
+<div class="announcement">ABBIE’S COLLECTION · STUDIO / STORE MANAGEMENT</div>
 
 <main class="admin-wrap">
 
@@ -104,21 +105,21 @@
 
     <div>
 
-      <p class="eyebrow">YOUR STORE</p>
+      <p class="eyebrow">THE ABBIE EDIT / PRIVATE STUDIO</p>
 
-      <h1 style="font-family:'Playfair Display';color:#5c303f">Product dashboard</h1>
+      <h1 style="font-family:'Playfair Display';color:#5c303f">Collection control</h1>
 
     </div>
 
-    <a class="primary" href="index.html">VIEW SHOP ↗</a>
+    <a class="primary" href="index.html">OPEN THE BOUTIQUE ↗</a>
 
   </div>
 
   <div id="loginCard" class="admin-card">
 
-    <h2>Admin access</h2>
+    <h2>Welcome back.</h2>
 
-    <p>Sign in with your store administrator email and password.</p>
+    <p>Sign in to manage the Abbie Edit, product details and availability.</p>
 
     <form id="loginForm" class="login-form">
 
@@ -470,7 +471,7 @@ function renderProducts() {
 
           ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(product.name)}">`
 
-          : `<div class="admin-placeholder">PHOTO</div>`
+          : `<div class="admin-placeholder"><strong>AC</strong><small>NO IMAGE</small></div>`
 
         }
 
@@ -492,7 +493,7 @@ function renderProducts() {
 
     `;
 
-  }).join("") || "<p>No products yet. Add your first product above.</p>";
+  }).join("") || "<p>THE NEXT EDIT STARTS HERE — Add a piece to begin building the collection.</p>";
 
 }
 
